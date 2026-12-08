@@ -10,32 +10,44 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.6 system-ui,sans-serif}a{color:inherit}img{display:block;width:100%}h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(3.5rem,8vw,8rem);letter-spacing:-.065em}h2{font-size:clamp(2.6rem,5vw,5rem);letter-spacing:-.045em}h3{font-size:1.75rem}p{margin:0}.wrap{width:min(1180px,calc(100% - 3rem));margin-inline:auto}.hero{background:linear-gradient(90deg,#211610ef,#21161062 62%,#21161026),url('hero.jpg') 62% center/cover,#44332a;min-height: min(850px,92svh);display:flex;flex-direction:column}nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.5rem}nav div{display:flex;gap:clamp(1rem,3vw,3rem)}nav a,.brand{text-decoration:none}.brand{font-size:1.6rem}.intro{padding:clamp(5rem,11vw,10rem) 0 4rem}.kicker{color:var(--gold);font-size:.875rem;text-transform:uppercase;letter-spacing:.17em;margin-bottom:1rem}.intro p:not(.kicker){max-width:34ch;margin:1.25rem 0 1.75rem}.button{display:inline-block;background:var(--gold);color:#211610;padding:.8rem 1.2rem;border:0;border-radius:3px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}.button:hover{background:#ffebc8}:focus-visible{outline:3px solid #ee885d;outline-offset:4px}.section{padding-block:clamp(3.5rem,8vw,7rem)}.work{background:#f6ead6;color:#2b211b;color-scheme:light}.work .kicker{color:#8c402d}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}.photo{aspect-ratio:4/5;object-fit:cover}.grid h3{margin:.85rem 0 .35rem}.booking{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}.booking p{margin-top:1rem;max-width:38ch;color:var(--muted)}form{display:grid;gap:1rem}label{display:grid;gap:.3rem}input,select{width:100%;padding:.65rem;background:#332720;color:var(--paper);border:1px solid #9f8774;border-radius:3px;font:inherit}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}output{white-space:pre-wrap;color:var(--gold)}footer{border-top:1px solid #655348;color:var(--muted);font-size:.9rem}@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.grid,.booking{grid-template-columns:1fr}.grid{gap:2rem}.photo{aspect-ratio:4/3}.hero{min-height:75svh}nav .brand{font-size:1.2rem}nav div{gap:.8rem}.foot{align-items:flex-start;flex-direction:column}}
 .services{background:#33251e}.services article{border-top:1px solid #84654c;padding-top:1.1rem}.services article p{color:var(--muted);margin-top:.7rem}.feature{margin-top:3.5rem;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.feature img{aspect-ratio:16/10;object-fit:cover;object-position:65% center}.feature h3{font-size:clamp(2rem,4vw,3.6rem);margin-bottom:.8rem}.feature .button{margin-top:1rem}.process{background:#eddbbe;color:#2b211b;color-scheme:light}.process .kicker{color:#8c402d}.steps{list-style:none;padding:0;margin-bottom:0}.steps li{border-top:1px solid #ac8f74;padding-top:1rem}.steps p{margin-top:.6rem}.faq{background:#30241e}.faq h2{margin-bottom:1.5rem}.faq details{border-top:1px solid #806756;padding:1rem 0}.faq details:last-child{border-bottom:1px solid #806756}.faq summary{font-weight:650;cursor:pointer}.faq details p{margin:.6rem 0 0;color:var(--muted);max-width:65ch}.contactline{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.contactline button{font:inherit;padding:.45rem .75rem;background:transparent;color:var(--gold);border:1px solid #9f8774;border-radius:3px;cursor:pointer}.contactline button[hidden]{display:none}@media(max-width:700px){.feature{grid-template-columns:1fr}.feature img{aspect-ratio:4/3}}
 </style>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"></div>
 <header class="hero">
-<nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">Shubho Frames</a><div><a href="#work">Stories</a><a href="#services">Services</a><a href="#enquire">Enquire</a></div></nav>
+<nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">Shubho Frames</a><div><a href="#work">Stories</a><a href="#chapters">Wedding day</a><a href="#enquire">Enquire</a></div></nav>
 <div class="wrap intro"><p class="kicker">Wedding photography · Kolkata</p><h1>Bengali weddings,<br>as they happen.</h1><p>From the first shy glance to the last dance. Candid photography and films for your wedding day.</p><a class="button" href="#enquire">Check availability</a></div>
 </header>
 <main>
 <section class="work section" id="work"><div class="wrap">
 <p class="kicker">Photography &amp; film</p><h2>Wedding stories</h2>
 <div class="grid">
-<article><img class="photo" src="wedding.jpg" alt="A Bengali couple in traditional wedding attire" loading="lazy"><h3>The wedding</h3><p>Portraits, rituals and the moments in between.</p></article>
-<article><img class="photo" src="portrait.jpg" alt="Intimate portrait from a Bengali wedding" loading="lazy"><h3>Couple portraits</h3><p>A quiet moment together, before the celebrations.</p></article>
-<article><img class="photo" src="film.jpg" alt="Bride’s mehndi and gold bangles beside lamps" loading="lazy"><h3>Wedding films</h3><p>A cinematic keepsake of your vows and celebrations.</p></article>
+<article data-reveal><a class="gallery-link" href="wedding.jpg" data-caption="The wedding"><img class="photo" src="wedding.jpg" alt="A Bengali couple in traditional wedding attire" loading="lazy"><span>View photo</span></a><h3>The wedding</h3><p>Portraits, rituals and the moments in between.</p></article>
+<article data-reveal><a class="gallery-link" href="portrait.jpg" data-caption="Couple portraits"><img class="photo" src="portrait.jpg" alt="Intimate portrait from a Bengali wedding" loading="lazy"><span>View photo</span></a><h3>Couple portraits</h3><p>A quiet moment together, before the celebrations.</p></article>
+<article data-reveal><a class="gallery-link" href="film.jpg" data-caption="Wedding details"><img class="photo" src="film.jpg" alt="Bride’s mehndi and gold bangles beside lamps" loading="lazy"><span>View photo</span></a><h3>Wedding films</h3><p>A cinematic keepsake of your vows and celebrations.</p></article>
 </div>
-<article class="feature"><img src="hero.jpg" alt="A Bengali bride and groom beneath warm wedding lights" loading="lazy"><div><h3>From the rituals to the reception</h3><p>A full-day wedding story can cover the getting-ready portraits, shubho drishti, mala badal and the reception. Plan coverage around the parts you most want to remember.</p><a class="button" href="#enquire">Plan your coverage</a></div></article>
+<article class="feature" data-reveal><img src="hero.jpg" alt="A Bengali bride and groom beneath warm wedding lights" loading="lazy"><div><h3>From the rituals to the reception</h3><p>A full-day wedding story can cover the getting-ready portraits, shubho drishti, mala badal and the reception. Plan coverage around the parts you most want to remember.</p><a class="button" href="#enquire">Plan your coverage</a></div></article>
 </div></section>
+<section class="section chapters" id="chapters"><div class="wrap">
+<p class="kicker">The wedding day</p><h2>A story in three chapters</h2>
+<div class="chapter-grid" data-reveal>
+<figure><a class="gallery-link" href="ceremony.jpg" data-caption="Shubho drishti"><img src="ceremony.jpg" alt="A Bengali bride with betel leaves during shubho drishti" loading="lazy"><span>View photo</span></a><figcaption>Shubho drishti, the couple’s first look during the ceremony.</figcaption></figure>
+<div>
+<details name="chapters" open><summary>Before the ceremony</summary><p>The final touches, family arriving and a few quiet portraits before the celebrations get underway.</p></details>
+<details name="chapters"><summary>The wedding rituals</summary><p>From shubho drishti to mala badal, each ritual has its own rhythm. We plan around your ceremony so the photographs capture the people and traditions that matter to you.</p></details>
+<details name="chapters"><summary>The reception</summary><p>Family portraits, friends on the dance floor and smaller moments between the formalities bring the story to a close.</p></details>
+</div></div></div></section>
 <section class="section services" id="services"><div class="wrap">
 <p class="kicker">Services</p><h2>Choose your coverage</h2>
-<div class="grid">
+<div class="grid" data-reveal>
 <article><h3>Wedding photography</h3><p>Candid moments, family portraits and ceremony coverage. Share your event schedule so we can plan time for each.</p></article>
 <article><h3>Pre-wedding portraits</h3><p>A portrait session built around a location and time of day you both enjoy. Tell us if you have a place in mind.</p></article>
 <article><h3>Photography &amp; film</h3><p>Photo and video coverage for couples who want a gallery and a film. Include your events and venues in the enquiry so we can discuss the right scope.</p></article>
 </div></div></section>
 <section class="section process" id="process"><div class="wrap">
 <p class="kicker">Booking process</p><h2>From enquiry to wedding day</h2>
-<ol class="grid steps">
+<ol class="grid steps" data-reveal>
 <li><h3>Share your plans</h3><p>Send the event date, venue and the coverage you’re looking for.</p></li>
 <li><h3>Review the quote</h3><p>Discuss timings, deliverables and any travel before confirming your booking.</p></li>
 <li><h3>Plan the details</h3><p>Share your ceremony schedule, family groupings and must-have moments before the day.</p></li>
@@ -50,6 +62,11 @@
 <form id="booking"><div class="pair"><label>Your name<input name="name" autocomplete="name" required></label><label>Event date<input type="date" name="date" required></label></div><label>Venue or city<input name="venue" required></label><label>Service<select name="service"><option>Wedding photography</option><option>Couple portraits</option><option>Wedding photography and film</option></select></label><button class="button">Preview enquiry</button><output id="message" role="status"></output><div class="contactline"><button type="button" id="copy" hidden>Copy enquiry</button><span id="copy-status" role="status"></span></div></form>
 </section>
 </main>
+<dialog id="photo-viewer" class="viewer" aria-labelledby="viewer-title">
+<div class="viewer-top"><h3 id="viewer-title">Wedding gallery</h3><form method="dialog"><button autofocus>Close</button></form></div>
+<figure><img alt=""><figcaption></figcaption></figure>
+<div class="viewer-controls"><button type="button" id="photo-previous">Previous</button><span id="photo-position" aria-live="polite"></span><button type="button" id="photo-next">Next</button></div>
+</dialog>
 <footer><div class="wrap foot"><span>Shubho Frames</span><span>Concept project by Page Loom Studio · Illustrative imagery</span></div></footer>
 <script>
 const message = document.querySelector('#message');
