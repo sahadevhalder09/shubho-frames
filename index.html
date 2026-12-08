@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shubho Frames is a wedding photography portfolio concept set in Kolkata.">
+<title>Shubho Frames | Kolkata Wedding Photography</title>
+<style>
+:root{color-scheme:dark;--ink:#211b17;--paper:#faf1df;--gold:#ffda9d;--muted:#e4ccb0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.6 system-ui,sans-serif}a{color:inherit}img{display:block;width:100%}h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(3.5rem,8vw,8rem);letter-spacing:-.065em}h2{font-size:clamp(2.6rem,5vw,5rem);letter-spacing:-.045em}h3{font-size:1.75rem}p{margin:0}.wrap{width:min(1180px,calc(100% - 3rem));margin-inline:auto}.hero{background:linear-gradient(90deg,#211610ef,#21161062 62%,#21161026),url('hero.jpg') 62% center/cover,#44332a;min-height: min(850px,92svh);display:flex;flex-direction:column}nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.5rem}nav div{display:flex;gap:clamp(1rem,3vw,3rem)}nav a,.brand{text-decoration:none}.brand{font-size:1.6rem}.intro{padding:clamp(5rem,11vw,10rem) 0 4rem}.kicker{color:var(--gold);font-size:.875rem;text-transform:uppercase;letter-spacing:.17em;margin-bottom:1rem}.intro p:not(.kicker){max-width:34ch;margin:1.25rem 0 1.75rem}.button{display:inline-block;background:var(--gold);color:#211610;padding:.8rem 1.2rem;border:0;border-radius:3px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}.button:hover{background:#ffebc8}:focus-visible{outline:3px solid #ee885d;outline-offset:4px}.section{padding-block:clamp(3.5rem,8vw,7rem)}.work{background:#f6ead6;color:#2b211b;color-scheme:light}.work .kicker{color:#8c402d}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}.photo{aspect-ratio:4/5;object-fit:cover}.grid h3{margin:.85rem 0 .35rem}.booking{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}.booking p{margin-top:1rem;max-width:38ch;color:var(--muted)}form{display:grid;gap:1rem}label{display:grid;gap:.3rem}input,select{width:100%;padding:.65rem;background:#332720;color:var(--paper);border:1px solid #9f8774;border-radius:3px;font:inherit}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}output{white-space:pre-wrap;color:var(--gold)}footer{border-top:1px solid #655348;color:var(--muted);font-size:.9rem}@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.grid,.booking{grid-template-columns:1fr}.grid{gap:2rem}.photo{aspect-ratio:4/3}.hero{min-height:75svh}nav .brand{font-size:1.2rem}nav div{gap:.8rem}.foot{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">Shubho Frames</a><div><a href="#work">Stories</a><a href="#enquire">Enquire</a></div></nav>
+<div class="wrap intro"><p class="kicker">Wedding photography · Kolkata</p><h1>Bengali weddings,<br>as they happen.</h1><p>From the first shy glance to the last dance. Candid photography and films for your wedding day.</p><a class="button" href="#enquire">Check availability</a></div>
+</header>
+<main>
+<section class="work section" id="work"><div class="wrap">
+<p class="kicker">Photography &amp; film</p><h2>Wedding stories</h2>
+<div class="grid">
+<article><img class="photo" src="wedding.jpg" alt="A Bengali couple in traditional wedding attire" loading="lazy"><h3>The wedding</h3><p>Portraits, rituals and the moments in between.</p></article>
+<article><img class="photo" src="portrait.jpg" alt="Intimate portrait from a Bengali wedding" loading="lazy"><h3>Couple portraits</h3><p>A quiet moment together, before the celebrations.</p></article>
+<article><img class="photo" src="film.jpg" alt="Bride’s mehndi and gold bangles beside lamps" loading="lazy"><h3>Wedding films</h3><p>A cinematic keepsake of your vows and celebrations.</p></article>
+</div></div></section>
+<section class="section wrap booking" id="enquire"><div><p class="kicker">Availability</p><h2>Tell us about<br>your day.</h2><p>Try the demo to preview a WhatsApp enquiry. Your details stay on this page.</p></div>
+<form id="booking"><div class="pair"><label>Your name<input name="name" autocomplete="name" required></label><label>Event date<input type="date" name="date" required></label></div><label>Venue or city<input name="venue" required></label><label>Service<select name="service"><option>Wedding photography</option><option>Couple portraits</option><option>Wedding photography and film</option></select></label><button class="button">Preview enquiry</button><output id="message" role="status"></output></form>
+</section>
+</main>
+<footer><div class="wrap foot"><span>Shubho Frames</span><span>Concept project · Illustrative imagery</span></div></footer>
+<script>
+document.querySelector('#booking').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const enquiry = new FormData(event.currentTarget);
+  document.querySelector('#message').textContent =
+    `Hi Shubho Frames! I'm ${enquiry.get('name')}. Are you available for ${enquiry.get('service').toLowerCase()} on ${enquiry.get('date')} in ${enquiry.get('venue')}?`;
+});
+</script>
+</body>
+</html>
